@@ -1,0 +1,235 @@
+$ nodes
+[+] Total nodes: 3
+ [1]:
+ -   127.0.0.1:5002[MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAE6+9ZUuXtyypiN63IexIiGWKshDufswSOwHcjTEg93GKFQvuG5AE7RlliCyE7j3CPkGUWUXU5wgL8K5VKA4FSvQ==]
+ [2]:
+ -   127.0.0.1:5003[MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEEdwl2c/5Dns27MA4TDUijl1rnZmnkKII8QRiAthGvt/3tWxMBYjqQ4yIUiPH+3eWJrk+2vUx3El7n/JLe4d9rQ==]
+ [3]:
+ -   127.0.0.1:5004[MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEWWwpLHqp/60iCtrkdUtdtHd4+lQjb6vX2OTX8Xt9VyCJNH9Xtw2Uh4nKygFTzF1bvjecX67rG1VP7t+i/M77XA==]
+$ accounts
+[+] Total accounts: 0
+$ txs
+[+] Total txs: 0
+$ blocks
+[+] Total blocks: 1
+ [1]:
+ -  version    : bc2025
+ -  prevHash   : #
+ -  difficulty : 0
+ -  nonce      : 0
+ -  merkleRoot : #
+ -  tx_cnt     : 0
+$ cb_transfer -v 123123 -t MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==
+$ new_transfer -t aaa -v 1
+$ new_transfer -t aaa -v 1
+$ new_transfer -t aaa -v 1
+$ new_transfer -t aaa -v 1
+$ new_transfer -t aaa -v 1
+$ new_transfer -t aaa -v 1
+$ new_transfer -t aaa -v 1
+$ new_transfer -t aaa -v 1
+$ new_transfer -t bbb -v 2
+$ new_transfer -t bbb -v 2
+$ new_transfer -t bbb -v 2
+$ new_transfer -t bbb -v 2
+$ new_transfer -t bbb -v 2
+$ new_transfer -t bbb -v 2
+$ new_transfer -t bbb -v 2
+$ new_transfer -t bbb -v 2
+$ accounts
+[+] Total accounts: 1
+ [1]:
+ -  [MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==]:123123
+$ txs
+[+] Total txs: 16
+ [1]:
+ -  id   : 472527429
+ -  from : MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==
+ -  to   : aaa
+ -  value: 1
+ -  fee  : 0
+ -  sig  : MEQCIHm+Zn753LusVaBilc6HCwcCm/zbLc4o2VnygVsW+BeYAiA6xF6dJfEM3u1wSpxY5gNPtp6S6BGV1HZA9D86VywA0w==
+ [2]:
+ -  id   : 662972923
+ -  from : MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==
+ -  to   : aaa
+ -  value: 1
+ -  fee  : 0
+ -  sig  : MEUCIHm+Zn753LusVaBilc6HCwcCm/zbLc4o2VnygVsW+BeYAiEAx9ZF0d6F/ll5yqcefEmwMicwnNfhE1xxJUnNW4pjgMk=
+ [3]:
+ -  id   : 349935196
+ -  from : MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==
+ -  to   : aaa
+ -  value: 1
+ -  fee  : 0
+ -  sig  : MEQCIHm+Zn753LusVaBilc6HCwcCm/zbLc4o2VnygVsW+BeYAiANEJPJ7B4Rlum7WHCFUUGsqY35V9MBwQbhrkvucwqDKw==
+ [4]:
+ -  id   : 1595067573
+ -  from : MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==
+ -  to   : aaa
+ -  value: 1
+ -  fee  : 0
+ -  sig  : MEUCIHm+Zn753LusVaBilc6HCwcCm/zbLc4o2VnygVsW+BeYAiEAzX1FQaJmvisJ7cxoeK2FLGDYPNJB8+Isldjr73Omupc=
+ [5]:
+ -  id   : 634019950
+ -  from : MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==
+ -  to   : aaa
+ -  value: 1
+ -  fee  : 0
+ -  sig  : MEQCIHm+Zn753LusVaBilc6HCwcCm/zbLc4o2VnygVsW+BeYAiB+DQSMptHOPvH6heyNFt5dgktdToBszLas+yBgQXh5MA==
+ [6]:
+ -  id   : 1424730350
+ -  from : MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==
+ -  to   : aaa
+ -  value: 1
+ -  fee  : 0
+ -  sig  : MEUCIHm+Zn753LusVaBilc6HCwcCm/zbLc4o2VnygVsW+BeYAiEA1l/hadsRKKqQpfkbLWi1SHzyACbNzuM+EFjnwpOv658=
+ [7]:
+ -  id   : 1990319696
+ -  from : MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==
+ -  to   : aaa
+ -  value: 1
+ -  fee  : 0
+ -  sig  : MEUCIHm+Zn753LusVaBilc6HCwcCm/zbLc4o2VnygVsW+BeYAiEArawnGYW4Tw6QFslopRNLRKO1aXsMNRB4SpPEAqDGwxY=
+ [8]:
+ -  id   : 943152594
+ -  from : MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==
+ -  to   : aaa
+ -  value: 1
+ -  fee  : 0
+ -  sig  : MEQCIHm+Zn753LusVaBilc6HCwcCm/zbLc4o2VnygVsW+BeYAiAe9BTQJcdIbQ+XbLWjhDxgx8bSe4rdj40nYWTxBI1noQ==
+ [9]:
+ -  id   : 1325885053
+ -  from : MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==
+ -  to   : bbb
+ -  value: 2
+ -  fee  : 0
+ -  sig  : MEUCIHm+Zn753LusVaBilc6HCwcCm/zbLc4o2VnygVsW+BeYAiEA3uzY3PYE4B8tiKgsfyhe2bmTN8G6RQ7T6rBTsrhRvsA=
+ [10]:
+ -  id   : 1995026802
+ -  from : MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==
+ -  to   : bbb
+ -  value: 2
+ -  fee  : 0
+ -  sig  : MEUCIHm+Zn753LusVaBilc6HCwcCm/zbLc4o2VnygVsW+BeYAiEA5Z3YCTILt63E6WznQNw7G0oTuj6m2IP1Q4gi6B7NBAw=
+ [11]:
+ -  id   : 1927242151
+ -  from : MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==
+ -  to   : bbb
+ -  value: 2
+ -  fee  : 0
+ -  sig  : MEUCIHm+Zn753LusVaBilc6HCwcCm/zbLc4o2VnygVsW+BeYAiEA3QuOdofZMNy+paenrAT6mwu3MvXwBm7HX+xRcEM2YT0=
+ [12]:
+ -  id   : 1346208459
+ -  from : MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==
+ -  to   : bbb
+ -  value: 2
+ -  fee  : 0
+ -  sig  : MEQCIHm+Zn753LusVaBilc6HCwcCm/zbLc4o2VnygVsW+BeYAiADEc09U3+dOb4jBo6CGqacd4jsiWZOF73Wlr1ahWQ4/Q==
+ [13]:
+ -  id   : 2138060735
+ -  from : MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==
+ -  to   : bbb
+ -  value: 2
+ -  fee  : 0
+ -  sig  : MEUCIHm+Zn753LusVaBilc6HCwcCm/zbLc4o2VnygVsW+BeYAiEA6B37cla48wFX3Ut6zKl/Bx3nofZD2VPDMsF3/8v5l7w=
+ [14]:
+ -  id   : 1173291550
+ -  from : MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==
+ -  to   : bbb
+ -  value: 2
+ -  fee  : 0
+ -  sig  : MEQCIHm+Zn753LusVaBilc6HCwcCm/zbLc4o2VnygVsW+BeYAiB/XjYk/k78MjrQ3Y7IpfWJDaSUL4AZ1GB+9ZgL3dubzQ==
+ [15]:
+ -  id   : 2100334873
+ -  from : MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==
+ -  to   : bbb
+ -  value: 2
+ -  fee  : 0
+ -  sig  : MEQCIHm+Zn753LusVaBilc6HCwcCm/zbLc4o2VnygVsW+BeYAiAMDVo1jtBLL3kuQknaN9uXWfG9y/+x0nfbDhYc/+Js1g==
+ [16]:
+ -  id   : 1825686632
+ -  from : MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==
+ -  to   : bbb
+ -  value: 2
+ -  fee  : 0
+ -  sig  : MEUCIHm+Zn753LusVaBilc6HCwcCm/zbLc4o2VnygVsW+BeYAiEAo12CadcqGn8wrtELN+xnYP+QApdmaXvHNgIF/zMT0kU=
+$ blocks
+[+] Total blocks: 1
+ [1]:
+ -  version    : bc2025
+ -  prevHash   : #
+ -  difficulty : 0
+ -  nonce      : 0
+ -  merkleRoot : #
+ -  tx_cnt     : 0
+$ pack
+$ accounts
+[+] Total accounts: 3
+ [1]:
+ -  [MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==]:123111
+ [2]:
+ -  [aaa]:8
+ [3]:
+ -  [bbb]:14
+$ txs
+[+] Total txs: 1
+ [1]:
+ -  id   : 1825686632
+ -  from : MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==
+ -  to   : bbb
+ -  value: 2
+ -  fee  : 0
+ -  sig  : MEUCIHm+Zn753LusVaBilc6HCwcCm/zbLc4o2VnygVsW+BeYAiEAo12CadcqGn8wrtELN+xnYP+QApdmaXvHNgIF/zMT0kU=
+$ blocks
+[+] Total blocks: 2
+ [1]:
+ -  version    : bc2025
+ -  prevHash   : #
+ -  difficulty : 0
+ -  nonce      : 0
+ -  merkleRoot : #
+ -  tx_cnt     : 0
+ [2]:
+ -  version    : bc2025
+ -  prevHash   : i+i1MESRvUcJjBS8EMYao4dFY/58+HIo0qZWaaSBKWI=
+ -  difficulty : 16
+ -  nonce      : 1773926753
+ -  merkleRoot : 1NBQ/S2SpcODII4kREueoNbZKXPW/8TVQzPiR1evKe0=
+ -  tx_cnt     : 16
+$ pack
+$ accounts
+[+] Total accounts: 3
+ [1]:
+ -  [MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==]:123118
+ [2]:
+ -  [aaa]:9
+ [3]:
+ -  [bbb]:16
+$ txs
+[+] Total txs: 0
+$ blocks
+[+] Total blocks: 3
+ [1]:
+ -  version    : bc2025
+ -  prevHash   : #
+ -  difficulty : 0
+ -  nonce      : 0
+ -  merkleRoot : #
+ -  tx_cnt     : 0
+ [2]:
+ -  version    : bc2025
+ -  prevHash   : i+i1MESRvUcJjBS8EMYao4dFY/58+HIo0qZWaaSBKWI=
+ -  difficulty : 16
+ -  nonce      : 1773926753
+ -  merkleRoot : 1NBQ/S2SpcODII4kREueoNbZKXPW/8TVQzPiR1evKe0=
+ -  tx_cnt     : 16
+ [3]:
+ -  version    : bc2025
+ -  prevHash   : AACNe6JXSo85wxSBEatdxlg+Mqbx/r/wQ14xQOI/oYU=
+ -  difficulty : 16
+ -  nonce      : 742514743
+ -  merkleRoot : P561Imvu4qutc10gECFXFtu8/H70gJ/pGl+Y9N9mR38=
+ -  tx_cnt     : 2
+$ quit
+[*] Exiting program...

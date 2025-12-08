@@ -1,0 +1,107 @@
+$ nodes
+[+] Total nodes: 3
+ [1]:
+ -   127.0.0.1:5001[MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==]
+ [2]:
+ -   127.0.0.1:5002[MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAE6+9ZUuXtyypiN63IexIiGWKshDufswSOwHcjTEg93GKFQvuG5AE7RlliCyE7j3CPkGUWUXU5wgL8K5VKA4FSvQ==]
+ [3]:
+ -   127.0.0.1:5003[MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEEdwl2c/5Dns27MA4TDUijl1rnZmnkKII8QRiAthGvt/3tWxMBYjqQ4yIUiPH+3eWJrk+2vUx3El7n/JLe4d9rQ==]
+$ accounts
+[+] Total accounts: 0
+$ txs
+[+] Total txs: 0
+$ blocks
+[+] Total blocks: 1
+ [1]:
+ -  version    : bc2025
+ -  prevHash   : #
+ -  difficulty : 0
+ -  nonce      : 0
+ -  merkleRoot : #
+ -  tx_cnt     : 0
+$ accounts
+[+] Total accounts: 1
+ [1]:
+ -  [MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==]:10
+$ txs
+[+] Total txs: 0
+$ blocks
+[+] Total blocks: 2
+ [1]:
+ -  version    : bc2025
+ -  prevHash   : #
+ -  difficulty : 0
+ -  nonce      : 0
+ -  merkleRoot : #
+ -  tx_cnt     : 0
+ [2]:
+ -  version    : bc2025
+ -  prevHash   : i+i1MESRvUcJjBS8EMYao4dFY/58+HIo0qZWaaSBKWI=
+ -  difficulty : 16
+ -  nonce      : 44188371
+ -  merkleRoot : jsv5a8gLMI6OiFev4mMkRbunojhf4YSd/+mu+JNr5VE=
+ -  tx_cnt     : 1
+$ accounts
+[+] Total accounts: 1
+ [1]:
+ -  [MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==]:10
+$ txs
+[+] Total txs: 1
+ [1]:
+ -  id   : 689593755
+ -  from : MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==
+ -  to   : aaa
+ -  value: 1
+ -  fee  : 0
+ -  sig  : MEQCIHm+Zn753LusVaBilc6HCwcCm/zbLc4o2VnygVsW+BeYAiA2YSwWxgj9Wzs2iLiqEAfqGwxq1ixjMG0SkxoLko4jlg==
+$ blocks
+[+] Total blocks: 2
+ [1]:
+ -  version    : bc2025
+ -  prevHash   : #
+ -  difficulty : 0
+ -  nonce      : 0
+ -  merkleRoot : #
+ -  tx_cnt     : 0
+ [2]:
+ -  version    : bc2025
+ -  prevHash   : i+i1MESRvUcJjBS8EMYao4dFY/58+HIo0qZWaaSBKWI=
+ -  difficulty : 16
+ -  nonce      : 44188371
+ -  merkleRoot : jsv5a8gLMI6OiFev4mMkRbunojhf4YSd/+mu+JNr5VE=
+ -  tx_cnt     : 1
+$ accounts
+[+] Total accounts: 3
+ [1]:
+ -  [MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEhTb7qM/488O9QYb6K/WFF0f4+5fKTE+sXDN6SjTQwXj2f3APuhtms38O4pYocQLnMVqorSVueKY/cnmvX98bTQ==]:9
+ [2]:
+ -  [MFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAE6+9ZUuXtyypiN63IexIiGWKshDufswSOwHcjTEg93GKFQvuG5AE7RlliCyE7j3CPkGUWUXU5wgL8K5VKA4FSvQ==]:10
+ [3]:
+ -  [aaa]:1
+$ txs
+[+] Total txs: 0
+$ blocks
+[+] Total blocks: 3
+ [1]:
+ -  version    : bc2025
+ -  prevHash   : #
+ -  difficulty : 0
+ -  nonce      : 0
+ -  merkleRoot : #
+ -  tx_cnt     : 0
+ [2]:
+ -  version    : bc2025
+ -  prevHash   : i+i1MESRvUcJjBS8EMYao4dFY/58+HIo0qZWaaSBKWI=
+ -  difficulty : 16
+ -  nonce      : 44188371
+ -  merkleRoot : jsv5a8gLMI6OiFev4mMkRbunojhf4YSd/+mu+JNr5VE=
+ -  tx_cnt     : 1
+ [3]:
+ -  version    : bc2025
+ -  prevHash   : AACphl6CgvJH3UZBzPUrnCApt7VW+iEwUj4bGcU4jMU=
+ -  difficulty : 16
+ -  nonce      : 1297793471
+ -  merkleRoot : AvoeP2lPeEz+hyNbFKnkzJM6fbkegxtfxuIgHi0xaVQ=
+ -  tx_cnt     : 2
+$ quit
+[*] Exiting program...

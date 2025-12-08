@@ -2,198 +2,46 @@
 
 default: all
 
-.PHONY: clean clean-all clean-fs all qemu qemu-gdb gdb print-gdbport grade submit pack
-
 # REMEMBER TO MAKE CLEAN AFTER CHANGE ME!
-STAGE  := week1
-STAGES := week1 week2 week3 week4 week5 week6 week7 week8 week9 week10 week11 week12
+STAGE  := week12
+STAGES := week12 week13
 
 ifeq ($(filter $(STAGES), $(STAGE)), ) # STAGE must be valid
 $(error Invalid STAGE. Supported: $(STAGES))
 endif
 
-OBJDIR := build
-IMAGE  := $(OBJDIR)/os.img
-QEMU   := qemu-system-i386
-CC     := gcc
-LD     := ld
+CC = gcc
+CFLAGS = -O1 -std=c11 -Wall -I./include -I./external/include
+LDFLAGS = -L./external/lib -lnanomsg -lpthread -lcrypto
 
-CFLAGS := -O1 -std=gnu11 -ggdb3 -Wall -Werror -fno-asynchronous-unwind-tables -fno-builtin -fno-stack-protector -Wno-main -ffreestanding -m32 -fno-pic -fno-omit-frame-pointer -march=i386 -fcf-protection=none
-ASFLAGS := -m32 -fno-pic
-LDFLAGS := -m elf_i386
+SRC_DIR = src
+INC_DIR = include
+EXT_DIR = external
+BUILD_DIR = build
+CONFIG_DIR = config
 
-ifeq ($(STAGE), week12)
-QEMU_FLAGS := -no-reboot -serial stdio -display none -netdev user,id=net0 -device e1000,netdev=net0 -object filter-dump,id=f1,netdev=net0,file=./qemu.pcap
-else
-QEMU_FLAGS := -no-reboot -serial stdio -display none
-endif
+SRC_FILES = $(wildcard $(SRC_DIR)/*.c) $(wildcard $(EXT_DIR)/$(SRC_DIR)/*.c)
+TARGET = $(BUILD_DIR)/main
 
-all: $(IMAGE)
+all: $(BUILD_DIR) $(TARGET)
 
-clean:
-	rm -rf $(OBJDIR)/boot $(OBJDIR)/kernel $(OBJDIR)/user $(OBJDIR)/utils $(OBJDIR)/*.img $(OBJDIR)/*.backup
+$(BUILD_DIR):
+	mkdir -p $(BUILD_DIR)
+	cp -r $(CONFIG_DIR)/ $(BUILD_DIR)/$(CONFIG_DIR)
 
-clean-all:
-	rm -rf $(OBJDIR)
-
-qemu: $(IMAGE)
-	$(QEMU) $(IMAGE) $(QEMU_FLAGS)
-
-qemu-log: $(IMAGE)
-	$(QEMU) $(IMAGE) $(QEMU_FLAGS) -d int,cpu_reset -D qemu.log
-
-qemu-gdb: $(IMAGE)
-	$(QEMU) $(IMAGE) $(QEMU_FLAGS) -s -S
-
-gdb:
-	gdb -n -x ./.gdbconf/.gdbinit
-
-print-gdbport:
-	@echo 1234
+$(TARGET): $(SRC_FILES)
+	$(CC) $(CFLAGS) $(SRC_FILES) -o $(TARGET) $(LDFLAGS)
 
 grade:
 	grade/grade-$(STAGE)
 
-grade-oj:
-	grade/grade-$(STAGE)-oj
+auth:
+	python3 ok --insecure --authenticate
 
 submit:
-	python3 ok --config okconfig/$(STAGE).ok --submit --insecure
+	python3 ok --insecure --config okconfig/$(STAGE).ok --submit
 
-pack:
-	mkdir -p build/submit
-	python3 ok --config okconfig/$(STAGE).ok --pack build/submit
+clean:
+	rm -rf $(BUILD_DIR)
 
-# Bootloader
-
-BOOT_CSRCS := $(shell find boot -name "*.c")
-BOOT_SSRCS := $(shell find boot -name "*.S")
-BOOT_COBJS := $(addprefix $(OBJDIR)/, $(addsuffix .o, $(basename $(BOOT_CSRCS))))
-BOOT_SOBJS := $(addprefix $(OBJDIR)/, $(addsuffix .o, $(basename $(BOOT_SSRCS))))
-BOOT_ELF   := $(OBJDIR)/boot/boot
-BOOT_IMG   := $(OBJDIR)/boot/boot.img
-
-$(BOOT_COBJS): $(OBJDIR)/%.o: %.c
-	@echo + CC $<
-	@mkdir -p $(dir $@)
-	@$(CC) -c $(CFLAGS) $< -o $@
-
-$(BOOT_SOBJS): $(OBJDIR)/%.o: %.S
-	@echo + AS $<
-	@mkdir -p $(dir $@)
-	@$(CC) -c $(ASFLAGS) $< -o $@
-
-$(BOOT_ELF): $(BOOT_SOBJS) $(BOOT_COBJS)
-	@echo LD "->" $@
-	@$(LD) $(LDFLAGS) -e _start -Ttext 0x7c00 $(BOOT_SOBJS) $(BOOT_COBJS) -o $@
-
-$(BOOT_IMG): $(BOOT_ELF)
-	@echo CREATE "->" $@
-	@objcopy -O binary -j .text $(BOOT_ELF) $(BOOT_IMG).tmp
-	@perl utils/genboot.pl $(BOOT_IMG).tmp $(BOOT_IMG)
-
-# Lib
-
-LIB_SRCS := $(shell find lib -name "*.c")
-LIB_OBJS := $(addprefix $(OBJDIR)/, $(addsuffix .o, $(basename $(LIB_SRCS))))
-LIB_ARCH := $(OBJDIR)/lib/lib.a
-LIB_INC  := lib/include
-
-$(LIB_OBJS): $(OBJDIR)/%.o: %.c
-	@echo + CC $<
-	@mkdir -p $(dir $@)
-	@$(CC) -c $(CFLAGS) -I $(LIB_INC) $< -o $@
-
-$(LIB_ARCH): $(LIB_OBJS)
-	@echo AR "->" $@
-	@ar rcs $(LIB_ARCH) $(LIB_OBJS)
-
-# Kernel
-
-KERN_CSRCS := $(shell find kernel -name "*.c")
-KERN_SSRCS := $(shell find kernel -name "*.S")
-KERN_COBJS := $(addprefix $(OBJDIR)/, $(addsuffix .o, $(basename $(KERN_CSRCS))))
-KERN_SOBJS := $(addprefix $(OBJDIR)/, $(addsuffix .o, $(basename $(KERN_SSRCS))))
-KERN_ELF   := $(OBJDIR)/kernel/kernel
-KERN_IMG   := $(OBJDIR)/kernel/kernel.img
-KERN_INC   := kernel/include
-
-$(KERN_COBJS): $(OBJDIR)/%.o: %.c
-	@echo + CC $<
-	@mkdir -p $(dir $@)
-	@$(CC) -c $(CFLAGS) -I $(LIB_INC) -I $(KERN_INC) $< -o $@
-
-$(KERN_SOBJS): $(OBJDIR)/%.o: %.S
-	@echo + AS $<
-	@mkdir -p $(dir $@)
-	@$(CC) -c $(ASFLAGS) -I $(KERN_INC) $< -o $@
-
-$(KERN_ELF): $(KERN_COBJS) $(KERN_SOBJS) $(LIB_ARCH)
-	@echo LD "->" $@
-	@$(LD) $(LDFLAGS) -e main -Ttext 0x101000 $(KERN_COBJS) $(KERN_SOBJS) $(LIB_ARCH) -o $@
-
-$(KERN_IMG): $(KERN_ELF)
-	@echo CREATE "->" $@
-	@strip -s $(KERN_ELF) -o $(KERN_ELF).tmp
-	@utils/genkern.pl $(KERN_ELF).tmp $(KERN_IMG)
-
-# User
-
-USER_LIBSRC := $(shell find user/ulib -name "*.c")
-USER_LIBOBJ := $(addprefix $(OBJDIR)/, $(addsuffix .o, $(basename $(USER_LIBSRC))))
-USER_SRCS   := $(shell find user/src/$(STAGE) -name "*.c")
-USER_OBJS   := $(addprefix $(OBJDIR)/, $(addsuffix .o, $(basename $(USER_SRCS))))
-USER_ELFS   := $(addprefix $(OBJDIR)/, $(basename $(USER_SRCS)))
-USER_INC    := user/include
-USER_DISK   := $(OBJDIR)/user/user.img
-
-ifeq ($(filter week1 week2, $(STAGE)), $(STAGE))
-USER_ADDR   := 0x1001000
-else
-USER_ADDR   := 0x8048000
-endif
-
-$(USER_LIBOBJ): $(OBJDIR)/%.o: %.c
-	@echo + CC $<
-	@mkdir -p $(dir $@)
-	@$(CC) -c $(CFLAGS) -I $(LIB_INC) -I $(USER_INC) $< -o $@
-
-$(USER_OBJS): $(OBJDIR)/%.o: %.c
-	@echo + CC $<
-	@mkdir -p $(dir $@)
-	@$(CC) -c $(CFLAGS) -I $(LIB_INC) -I $(USER_INC) $< -o $@.tmp
-	@objcopy -R .note -R .comment -R .note.gnu.property $@.tmp $@
-
-$(USER_ELFS): $(OBJDIR)/%: $(OBJDIR)/%.o $(USER_LIBOBJ) $(LIB_ARCH)
-	@echo LD "->" $@
-	@$(LD) $(LDFLAGS) -e _start -Ttext $(USER_ADDR) $< $(USER_LIBOBJ) $(LIB_ARCH) -o $@
-
-ifeq ($(filter week10 week11 week12, $(STAGE)), $(STAGE))
-USER_GENC   := utils/mkfs.c
-USER_GEN    := $(OBJDIR)/utils/mkfs
-else
-USER_GENC   := utils/genuser.c
-USER_GEN    := $(OBJDIR)/utils/genuser
-endif
-
-ifeq ($(filter week9 week10 week11 week12, $(STAGE)), $(STAGE))
-USER_FILE   := $(shell find user/file -type f)
-endif
-
-$(USER_GEN): $(USER_GENC)
-	@echo + CC $<
-	@mkdir -p $(dir $@)
-	@$(CC) -O1 -std=gnu11 -ggdb -Wall -Werror $< -o $@
-
-$(USER_DISK): $(USER_ELFS) $(USER_GEN) $(USER_FILE)
-	@echo CREATE "->" $@
-	@$(USER_GEN) $(USER_DISK) $(USER_ELFS) $(USER_FILE)
-
-clean-fs:
-	rm -rf $(USER_DISK) $(IMAGE)
-
-# Image
-
-$(IMAGE): $(BOOT_IMG) $(KERN_IMG) $(USER_DISK)
-	@echo CREATE "->" $@
-	@cat $(BOOT_IMG) $(KERN_IMG) $(USER_DISK) > $(IMAGE)
+.PHONY: all clean grade auth submit

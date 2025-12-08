@@ -1,6 +1,6 @@
 from __future__ import print_function
 
-import sys, os, re, time, socket, select, subprocess, errno, shutil, random, string
+import sys, os, re, time, socket, select, subprocess, errno, shutil, random, string, json
 from subprocess import check_call, Popen
 from optparse import OptionParser
 
@@ -12,6 +12,7 @@ __all__ = []
 
 __all__ += ["test", "end_part", "run_tests", "get_current_test"]
 
+RESULTS = {"details": []}
 TESTS = []
 TOTAL = POSSIBLE = 0
 PART_TOTAL = PART_POSSIBLE = 0
@@ -45,6 +46,7 @@ def test(points, title=None, parent=None):
             fail = None
             start = time.time()
             CURRENT_TEST = run_test
+            CURRENT_RESULT = {"title": title, "message": None}
             sys.stdout.write("== Test %s == " % title)
             if parent:
                 sys.stdout.write("\n")
@@ -68,8 +70,12 @@ def test(points, title=None, parent=None):
             print()
             if fail:
                 print("    %s" % fail.replace("\n", "\n    "))
+                CURRENT_RESULT["score"] = 0
             else:
                 TOTAL += points
+                CURRENT_RESULT["score"] = points
+            RESULTS["details"].append(CURRENT_RESULT)
+
             for callback in run_test.on_finish:
                 callback(fail)
             CURRENT_TEST = None
@@ -107,6 +113,9 @@ def run_tests():
                       help="print commands")
     parser.add_option("--color", choices=["never", "always", "auto"],
                       default="auto", help="never, always, or auto")
+    parser.add_option("-f", "--file", dest="filename",
+                      help="store results to the json file")
+    
     (options, args) = parser.parse_args()
 
     # Start with a full build to catch build errors
@@ -121,10 +130,16 @@ def run_tests():
         for test in TESTS:
             if not limit or any(l in test.title.lower() for l in limit):
                 test()
+        RESULTS["score"] = TOTAL
         if not limit:
             print("Score: %d/%d" % (TOTAL, POSSIBLE))
     except KeyboardInterrupt:
         pass
+
+    if options.filename:
+        with open(options.filename, "w") as F:
+            json.dump(RESULTS, F)
+
     if TOTAL < POSSIBLE:
         sys.exit(1)
 
@@ -132,6 +147,169 @@ def get_current_test():
     if not CURRENT_TEST:
         raise RuntimeError("No test is running")
     return CURRENT_TEST
+
+##################################################################
+# Blockchain Test structure
+#
+
+__all__ += ["config_fresh", "run_tests_bc", "read_exps", "MultiProcessesTester"]
+
+from time import sleep
+
+def split(output):
+    outs = list()
+    for line in output.strip().split('\n'):
+        if line.startswith('$ '):
+            outs.append(list())
+        outs[-1].append(line)
+    return outs
+
+def match(outs, exps):
+    try:
+        assert len(outs) == len(exps)
+        for out, exp in zip(outs, exps):
+            assert str(out) == str(exp)
+    except:
+        return False
+    return True
+
+class MultiProcessesTester:
+    def __init__(self, nodes, path="build/main"):
+        self.status = "INIT"
+        self.path = path
+        self.nodes = nodes
+        self.processes = {node: None for node in nodes}
+        self.outputs = {node: {"ret": -1, "out": "", "err": ""} for node in nodes}
+
+    def __exec(self, node, cmd):
+        try:
+            self.processes[node].stdin.write(cmd + '\n')
+            self.processes[node].stdin.flush()
+        except:
+            pass
+    
+    def __shut(self, node):
+        self.__exec(node, 'quit')
+        try:
+            out, err = self.processes[node].communicate(timeout=10)
+            ret = self.processes[node].returncode
+            self.outputs[node]["ret"] = ret
+            self.outputs[node]["out"] = out
+            self.outputs[node]["err"] = err
+        except subprocess.TimeoutExpired:
+            self.processes[node].terminate()
+            try:
+                out, err = self.processes[node].communicate(timeout=10)
+            except subprocess.TimeoutExpired:
+                self.processes[node].kill()
+                out, err = self.processes[node].communicate()
+        except Exception as e:
+            print(e)
+            pass
+
+    def startup(self):
+        assert self.status == "INIT"
+        self.status = "START"
+        for node in self.nodes:
+            self.processes[node] = subprocess.Popen([self.path, node], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+
+    def run(self, flows):
+        for cmds in flows:
+            for node, cmd in cmds:
+                self.__exec(node, cmd)
+            sleep(0.5)
+
+    def shutdown(self):
+        assert self.status == "START"
+        self.status = "SHUT"
+        for node in self.nodes:
+            self.__shut(node)
+    
+    def show(self, nodes):
+        assert self.status == "SHUT"
+        for node in nodes:
+            print(node)
+            print(self.outputs[node]["out"])
+
+    def gen(self, nodes, path):
+        for node in nodes:
+            with open(f'{path}/{node}.out', 'w') as f:
+                f.write(self.outputs[node]["out"])
+        exit()
+    
+    def check(self, nodes, path=None):
+        def read_exps(path):
+            exps = dict()
+            for node in nodes:
+                with open(f'{path}/{node}.out', 'r') as f:
+                    exps[node] = split(f.read())
+            return exps
+        
+        assert self.status == "SHUT"
+        outs = dict()
+        for node in nodes:
+            assert self.outputs[node]["ret"] == 0
+            outs[node] = split(self.outputs[node]["out"])
+        if path:
+            exps = read_exps(path)
+            for node in nodes:
+                assert match(outs[node], exps[node])
+        else:
+            assert len(set(map(str, outs.values()))) == 1
+
+def read_exps(path):
+    exps = dict()
+    for node in ["node1", "node2", "node3", "node4"]:
+        with open(f'{path}/{node}.out', 'r') as f:
+            exps[node] = split(f.read())
+    return exps
+
+def config_fresh(path):
+    cmds = [
+        "rm -rf build/config",
+        "cp -r config build/config/",
+        f"cp -r {path}/config/* build/config/"
+    ]
+    r = subprocess.run(" && ".join(cmds), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True)
+
+def run_tests_bc():
+    """Set up for testing and run the registered test functions."""
+
+    # Handle command line
+    global options
+    parser = OptionParser(usage="usage: %prog [-v] [filters...]")
+    parser.add_option("-v", "--verbose", action="store_true",
+                      help="print commands")
+    parser.add_option("--color", choices=["never", "always", "auto"],
+                      default="auto", help="never, always, or auto")
+    parser.add_option("-f", "--file", dest="filename",
+                      help="store results to the json file")
+    
+    (options, args) = parser.parse_args()
+
+
+    # Start with a full build to catch build errors
+    make()
+
+    # Run tests
+    limit = list(map(str.lower, args))
+    try:
+        for test in TESTS:
+            if not limit or any(l in test.title.lower() for l in limit):
+                test()
+        RESULTS["score"] = TOTAL
+        if not limit:
+            print("Score: %d/%d" % (TOTAL, POSSIBLE))
+    except KeyboardInterrupt:
+        pass
+
+    if options.filename:
+        with open(options.filename, "w") as F:
+            json.dump(RESULTS, F)
+
+    if TOTAL < POSSIBLE:
+        sys.exit(1)
+
 
 ##################################################################
 # Assertions
@@ -433,7 +611,7 @@ class Runner():
         should be a list of additional arguments to pass to make.  The
         timeout argument bounds how long to run before returning."""
 
-        def run_qemu_kw(target_base="qemu", make_args=[], timeout=20):
+        def run_qemu_kw(target_base="qemu", make_args=[], timeout=40):
             return target_base, make_args, timeout
         target_base, make_args, timeout = run_qemu_kw(**kw)
 
