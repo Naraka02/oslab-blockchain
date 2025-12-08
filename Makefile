@@ -3,7 +3,7 @@
 default: all
 
 # REMEMBER TO MAKE CLEAN AFTER CHANGE ME!
-STAGE  := week12
+STAGE  := week13
 STAGES := week12 week13
 
 ifeq ($(filter $(STAGES), $(STAGE)), ) # STAGE must be valid
