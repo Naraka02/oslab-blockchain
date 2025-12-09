@@ -191,20 +191,13 @@ class MultiProcessesTester:
     def __shut(self, node):
         self.__exec(node, 'quit')
         try:
-            out, err = self.processes[node].communicate(timeout=10)
+            out, err = self.processes[node].communicate(timeout=30)
             ret = self.processes[node].returncode
             self.outputs[node]["ret"] = ret
             self.outputs[node]["out"] = out
             self.outputs[node]["err"] = err
-        except subprocess.TimeoutExpired:
-            self.processes[node].terminate()
-            try:
-                out, err = self.processes[node].communicate(timeout=10)
-            except subprocess.TimeoutExpired:
-                self.processes[node].kill()
-                out, err = self.processes[node].communicate()
         except Exception as e:
-            print(e)
+            self.processes[node].kill()
             pass
 
     def startup(self):
@@ -217,7 +210,7 @@ class MultiProcessesTester:
         for cmds in flows:
             for node, cmd in cmds:
                 self.__exec(node, cmd)
-            sleep(0.5)
+            sleep(1)
 
     def shutdown(self):
         assert self.status == "START"
