@@ -79,9 +79,30 @@ void show_node(const Node *node) {
 }
 
 int send_node(const Node *node) {
-    // TODO
+    Message msg;
+    msg.type = NODE_BROADCAST;
+    if (serialize_node(node, msg.content, sizeof(msg.content)) < 0) {
+        return -1;
+    }
+    if (send_message(&msg) < 0) {
+        return -1;
+    }
+    return 0;
 }
 
 int add_node(const Node *node) {
-    // TODO
+    for (int i = 0; i < node_cnt; ++i) {
+        if (strcmp(nodes[i].pub, node->pub) == 0) {
+            return 0;
+        }
+    }
+    if (node_cnt == MAX_NODES) {
+        return -1;
+    }
+    nodes[node_cnt] = *node;
+    ++node_cnt;
+    if (strcmp(node->ip, ip_local) != 0 || strcmp(node->port, port_local) != 0) {
+        sender_connect(node->ip, node->port);
+    }
+    return 0;
 }

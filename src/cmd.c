@@ -72,12 +72,20 @@ void show_blocks() {
 }
 
 void hello() {
-    // TODO
-
+    Node node;
+    snprintf(node.ip, sizeof(node.ip), "%s", ip_local);
+    snprintf(node.port, sizeof(node.port), "%s", port_local);
+    snprintf(node.pub, sizeof(node.pub), "%s", pub_local);
+    add_node(&node);
+    send_node(&node);
 }
 
 void pack() {
-    // TODO
+    Block block;
+    if (pack_txs_to_block(&block) == 0) {
+        add_block(&block);
+        send_block(&block);
+    }
 
 }
 
@@ -92,13 +100,26 @@ void cb_transfer(const char* to, const int value) {
 }
 
 void new_transfer(const char* to, const int value, const int fee) {
-    // TODO
+    Tx tx;
+    tx.id = rand();
+    tx.value = value;
+    tx.fee = fee;
+    snprintf(tx.from, PUB_SIZE, "%s", pub_local);
+    snprintf(tx.to, PUB_SIZE, "%s", to);
+    if (sign_tx(&tx, tx.signature, sizeof(tx.signature)) < 0) {
+        printf("[!] Sign tx failed!\n");
+        return;
+    }
+    if (add_tx(&tx) == 0) {
+        send_tx(&tx);
+    }
 
 }
 
 void new_tx(const Tx *tx) {
-    // TODO
-    
+    if (add_tx(tx) == 0) {
+        send_tx(tx);
+    }
 }
 
 void process_cmd(char *cmd) {

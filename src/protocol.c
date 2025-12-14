@@ -62,14 +62,18 @@ int deserialize_message(const unsigned char *buffer, Message *msg) {
 }
 
 int send_message(Message *msg) {
+    pthread_mutex_lock(&send_lock);
     unsigned char buffer[CONTENT_SIZE + 100];
     if (serialize_message(msg, buffer, sizeof(buffer)) < 0) {
+        pthread_mutex_unlock(&send_lock);
         return -1;
     }
 
     if (nn_send(sender_socket, buffer, sizeof(buffer), 0) < 0) {
+        pthread_mutex_unlock(&send_lock);
         return -1;
     }
+    pthread_mutex_unlock(&send_lock);
     return 0;
 }
 

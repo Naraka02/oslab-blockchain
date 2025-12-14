@@ -11,21 +11,34 @@
 #include "block.h"
 
 void *send_thread_func() {
-    // TODO
-    
     while (1) {
-        // TODO
-
+        sleep(1);
     }
     return NULL;
 }
 
 void *receive_thread_func() {
-    // TODO
-
+    Message msg;
     while (1) {
-        // TODO
-
+        if (receive_message(&msg) < 0) {
+            continue;
+        }
+        if (msg.type == NODE_BROADCAST) {
+            Node node;
+            if (deserialize_node(msg.content, &node) == 0) {
+                add_node(&node);
+            }
+        } else if (msg.type == TX_BROADCAST) {
+            Tx tx;
+            if (deserialize_tx(msg.content, &tx) == 0) {
+                add_tx(&tx);
+            }
+        } else if (msg.type == BLOCK_BROADCAST) {
+            Block block;
+            if (deserialize_block(msg.content, &block) == 0) {
+                add_block(&block);
+            }
+        }
     }
     return NULL;
 }
@@ -50,6 +63,11 @@ int main(int argc, char *argv[]) {
     }
     snprintf(node_local, sizeof(node_local), "%s", argv[argc-1]);
     srand(node_local[4]);
+
+    pthread_mutex_init(&account_lock, NULL);
+    pthread_mutex_init(&tx_lock, NULL);
+    pthread_mutex_init(&block_lock, NULL);
+    pthread_mutex_init(&send_lock, NULL);
 
     // config init
     if (init_config() < 0) {
